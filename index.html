@@ -66,7 +66,7 @@ header{max-width:1450px;padding:18px 4%;border-bottom:1px solid var(--ink);align
 #opusPhotoViewer{max-width:95vw;max-height:94vh;background:var(--paper);color:var(--ink);border:1px solid var(--ink);padding:12px}
 #opusPhotoViewer img{display:block;max-width:88vw;max-height:80vh;object-fit:contain;margin-top:8px}
 #opusPhotoViewer::backdrop{background:#0009}
-</style></head><body><header><div class="brand">PATRIMONIO<small>RÉSIDENCE PRO / VILLA MÉDICIS 2027</small></div><div class="header-right"><span class="mono light">ESPACE DE PILOTAGE</span><div class="session-tools" id="sessionTools" hidden><span class="avatar-team" id="avatarTeam"></span><span class="pill" id="identity"></span><button id="avatarOpen" type="button">Portraits</button><button id="logout" type="button">Déconnexion</button></div><span class="pill" id="modeBadge">Accès équipe</span></div></header><section id="login" class="login-wrap opus-entry">
+</style><style>.opus-archive{border:1px solid var(--line);background:#fffdf6;padding:14px;margin:12px 0;color:var(--ink)}.opus-archive label{display:block;font:600 11px/1.5 monospace;letter-spacing:.045em;text-transform:uppercase;margin-bottom:6px}.opus-archive-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.opus-archive input{font:inherit;background:#fff;border:1px solid var(--line);padding:10px;color:var(--ink);max-width:100%;min-width:0}.opus-archive p{margin:8px 0 2px}.opus-archive small,.opus-extension-note{color:#625e52}</style></head><body><header><div class="brand">PATRIMONIO<small>RÉSIDENCE PRO / VILLA MÉDICIS 2027</small></div><div class="header-right"><span class="mono light">ESPACE DE PILOTAGE</span><div class="session-tools" id="sessionTools" hidden><span class="avatar-team" id="avatarTeam"></span><span class="pill" id="identity"></span><button id="avatarOpen" type="button">Portraits</button><button id="logout" type="button">Déconnexion</button></div><span class="pill" id="modeBadge">Accès équipe</span></div></header><section id="login" class="login-wrap opus-entry">
 <div class="entry-index"><span>ARCHIVES DE TRAVAIL / 2026—2027</span><span>PARIS / ROME</span></div>
 <div class="entry-grid">
 <div class="login-cover entry-cover"><div class="entry-meta"><span>PATRIMONIO<br>RÉSIDENCE PRO</span><span>ÉD. 01<br>2027</span></div><div class="entry-cover-body"><div class="entry-kicker">LE PROJET EN MOUVEMENT</div><div class="login-mark"><div class="login-word">OPUS<span>.</span></div><span class="opus-cupid" aria-hidden="true"></span></div><div class="entry-line"><span>Une œuvre<br><em>en devenir.</em></span></div></div><div class="entry-ticket"><div><span>VILLA MÉDICIS / ROME</span><strong>03—07 MAI</strong></div><span class="entry-ticket-year">27</span></div></div>
@@ -252,6 +252,43 @@ function opusIdeaPhotoMarkup(e){const photos=opusPhotosOf(e);return photos.lengt
 document.addEventListener('click',e=>{const b=e.target.closest('[data-opus-photo]');if(!b||!profile||current!=='decisions')return;const item=state.decisions.find(x=>x.id===b.dataset.opusPhoto),src=opusPhotosOf(item)[Number(b.dataset.opusPhotoIndex)];if(!src)return;$('opusPhotoViewer')?.remove();const d=document.createElement('dialog'),close=document.createElement('button'),img=document.createElement('img');d.id='opusPhotoViewer';close.type='button';close.className='secondary';close.textContent='Fermer';close.onclick=()=>d.close();img.src=src;img.alt=item.title||'Photographie';d.append(close,img);d.addEventListener('close',()=>d.remove());document.body.append(d);d.showModal();});
 const opusPhotoShowLogin=showLogin;
 showLogin=function(...args){opusPhotoReset();$('opusPhotoViewer')?.remove();return opusPhotoShowLogin(...args);};
+
+/* OPUS_CAFE_ARCHIVES_V1 */
+const opusArchiveStart='2026-12-06';
+let opusSelectedDay='';
+const opusToday=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const opusPauseRequestOriginal=pauseRequest;
+pauseRequest=function(action='read',payload={},quiet=false){
+  if(['read','quiz','riddle','word'].includes(action)){
+    const date=action==='read'?(opusSelectedDay||opusToday()):(payload.date||opusSelectedDay||opusToday());
+    payload={...payload,date};
+  } else if(['challenge_create','challenge_answer'].includes(action)){opusSelectedDay='';}
+  return opusPauseRequestOriginal(action,payload,quiet);
+};
+const opusOpenPauseOriginal=openPause;
+openPause=function(){opusSelectedDay='';return opusOpenPauseOriginal();};
+const opusPauseMarkupOriginal=pauseMarkup;
+pauseMarkup=function(){
+  let html=opusPauseMarkupOriginal();
+  if(!pauseData||pausePage==='mosaic')return html;
+  const d=pauseData,today=d.serverToday||opusToday(),first=d.archiveStart||opusArchiveStart,day=d.date||today;
+  if(!d.serverToday){return html.replace('<div class="pause-nav">','<p class="opus-extension-note">Les archives nécessitent le correctif SQL OPUS.</p><div class="pause-nav">');}
+  const controls=`<section class="opus-archive"><label for="opusArchiveDate">Les défis à rattraper</label><div class="opus-archive-row"><input id="opusArchiveDate" type="date" min="${esc(first)}" max="${esc(today)}" value="${esc(day)}" ${pauseBusy?'disabled':''}><button type="button" class="secondary" id="opusArchiveToday" ${pauseBusy?'disabled':''}>Aujourd’hui</button></div><p>${day===today?'Défis du jour.':'Archives du '+esc(fmt(day))+' · les points sont ajoutés au classement.'}</p><small>Trois jeux par jour · points attribués une seule fois.</small></section>`;
+  const anchor='<p class="pause-status"';
+  html=html.replace(anchor,controls+anchor);
+  return html;
+};
+async function opusChangeDay(value){
+  const today=pauseData?.serverToday||opusToday();
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(value)||value<opusArchiveStart||value>today||pauseBusy)return;
+  opusSelectedDay=value;pausePage='menu';await pauseRequest('read',{date:value});
+}
+document.addEventListener('change',e=>{if(e.target.id==='opusArchiveDate')opusChangeDay(e.target.value);});
+document.addEventListener('click',e=>{if(e.target.closest('#opusArchiveToday'))opusChangeDay(pauseData?.serverToday||opusToday());});
+
+
+const opusCafeArchiveLogin=showLogin;
+showLogin=function(...args){opusSelectedDay='';return opusCafeArchiveLogin(...args);};
 
 initializeAuth();
 

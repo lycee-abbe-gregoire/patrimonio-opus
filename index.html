@@ -943,6 +943,31 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </style><style>
 #appMain #content .opus-deus-card:has([data-deus-play="jupiter"]) .engrave,#appMain #content .opus-deus-card.jup-demo .engrave{width:120px!important;height:154px!important;max-height:none!important;object-fit:contain;display:block;margin:6px auto;mix-blend-mode:multiply;filter:grayscale(1) url(#opusRedInk)}
 #appMain #content .ex-scene.ex-insatiable img.engrave,.ex-scene.ex-insatiable img.engrave{width:60%!important;height:76%!important;object-fit:contain}
+</style><style>.nb-grid .nb-paper{aspect-ratio:.86}
+.nb-grid .nb-open{height:69%;gap:2cqw;padding:6cqw 7cqw 0}
+.nb-grid .nb-figure{bottom:25%;opacity:.19}
+.nb-grid .nb-open .nb-ink{font-size:clamp(18px,8cqw,26px);-webkit-line-clamp:5}
+.nb-grid .short .nb-ink{font-size:11cqw;-webkit-line-clamp:4}
+.nb-grid .medium .nb-ink{font-size:9cqw}
+.nb-grid .bl-foot{position:absolute;bottom:2.5%;left:5%;right:5%;height:28%}
+.bl-hours>div{display:grid;grid-template-columns:1.75fr repeat(12,1fr);align-items:center;text-align:center}
+.bl-hours small{font:600 clamp(8px,3.2cqw,11px) var(--body);text-align:left}
+.nb-paper .bl-hours button,.nb-paper .bl-hours span{position:relative;display:grid;place-items:center;padding:0;border:0;background:none;color:#483823;font:500 clamp(11px,4.7cqw,18px)/1 var(--body);height:8.7cqw}
+.bl-hours button:hover{color:var(--red);background:#fff5}
+.bl-hours [aria-pressed=true]:after,.bl-sel:after{content:'';position:absolute;inset:5% -5%;border:1.6px solid #aa3021;border-radius:49% 53% 43% 55%;transform:rotate(-15deg);box-shadow:1px -1px #b0292166}
+.nb-paper .bl-line{display:flex;align-items:center;gap:7px;justify-content:space-between;border-top:1px solid #80502852;margin-top:1.3cqw;height:11cqw}
+.nb-paper .bl-line label,#opusV1Dialog .bl-line label{margin:0;display:flex;align-items:center;gap:6px;min-height:30px;font:700 14px var(--body);cursor:pointer}
+.nb-paper .bl-line input,#opusV1Dialog .bl-line input{margin:0;width:18px;height:18px;accent-color:#ab261c;cursor:pointer}
+.bl-line small{font:600 clamp(10px,4cqw,13px) var(--body);color:#893025}
+.nb-paper:has([data-bl-done]:checked) .nb-ink{text-decoration:line-through #b62d22 1.5px;color:#604c31}
+#opusV1Dialog .bl-edit{display:flex;gap:10px;margin-bottom:8px}
+#opusV1Dialog .bl-edit label{flex:1;min-width:0;font:600 12px var(--body)}
+#opusV1Dialog .bl-edit input{display:block;width:100%;min-width:0;margin:3px 0;padding:6px 3px;background:#fff7;border:1px solid #8e653868;font:14px var(--body)}
+#opusV1Dialog #nb-write{height:135px;margin:6px 0;min-height:90px}
+#opusV1Dialog .nb-figure{opacity:.13}
+#opusV1Dialog .nb-paper{padding:16px}
+#opusV1Dialog .bl-line{min-height:36px}
+@container(max-width:610px){.nb-heading .nb-filters{order:3;flex:1 0 100%;gap:10px;justify-content:space-between}.nb-heading .nb-filters button{font-size:12px}}
 </style></head><body><svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg"><defs><filter id="opusRedInk" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" amplitude="1" exponent="4" offset="0"/><feFuncG type="gamma" amplitude="1" exponent="4" offset="0"/><feFuncB type="gamma" amplitude="1" exponent="4" offset="0"/></feComponentTransfer><feColorMatrix type="matrix" values=".0599 .2014 .0203 0 .7184 .176 .592 .0598 0 .1725 .181 .6085 .0614 0 .149 0 0 0 1 0"/></filter></defs></svg><header><div class="brand">PATRIMONIO<small>RÉSIDENCE PRO / VILLA MÉDICIS 2027</small></div><div class="header-right"><span class="mono light">ESPACE DE PILOTAGE</span><div class="session-tools" id="sessionTools" hidden><span class="avatar-team" id="avatarTeam"></span><span class="pill" id="identity"></span><button id="avatarOpen" type="button">Portraits</button><button id="logout" type="button">Déconnexion</button></div><span class="pill" id="modeBadge">Accès équipe</span></div></header><section id="login" class="login-wrap opus-entry">
 <div class="entry-index"><span>ARCHIVES DE TRAVAIL / 2026—2027</span><span>PARIS / ROME</span></div>
 <div class="entry-grid">
@@ -1911,10 +1936,10 @@ function romaSchedule(all){
  return '<div class="roma-planning-scroll" tabindex="0" aria-label="Planning à échelle horaire"><div class="roma-planning opus-roma-v1"><div class="roma-plan-label">Horaire</div>'+heads+'<div class="roma-time-axis" '+track+'>'+hours.join('')+'</div>'+cols+'</div>'+(untimed.length?'<div class="roma-unscheduled"><strong>Sans horaire</strong>'+romaFullDays.map((n,i)=>'<div>'+untimed.filter(x=>Number(x.day)===i).map(x=>'<button class="roma-unscheduled-item" data-romedit="'+esc(x.id)+'">'+esc(x.title)+'</button>').join('')+'</div>').join('')+'</div>':'')+'</div>';
 };
 
-/* Shared and private post-its, server authorization is authoritative. */
+/* Shared and private billets, server authorization is authoritative. */
 let opusNotesV1=null,opusNotesErrorV1='',opusNoteFilterV1='active',opusNotesBusyV1=false,opusNotesTimeV1=0;
-/* Le papier et les motifs sont calculés localement. Les post-it conservent leurs identifiants. */
-let opusExpandedNotes=false;
+/* Le papier et les motifs sont calculés localement. Les billet conservent leurs identifiants. */
+const billFresh=new Set();let opusExpandedNotes=false;
 function opusPaperArt(n) {
  const motifs=['guerrier','amour','diane','lyre','amphore','colonne'];
  const id=String(n.id||'');
@@ -1922,10 +1947,43 @@ function opusPaperArt(n) {
  const figure=id==='00000000-0000-4000-8000-000000000001'?0:hash%motifs.length;
  return '<span class="nb-figure nb-'+motifs[figure]+'" aria-hidden="true"></span>';
 }
+const billOwned=n=>n.author===profile||n.author==='legacy';
+const billDay=n=>n.due_day||(n.created_at?new Date(n.created_at).toLocaleDateString('sv-SE',{timeZone:'Europe/Paris'}):opusToday());
+function billHours(n,edit=false){
+ const time=n.due_time?.slice(0,5)||'',mine=edit||billOwned(n)&&!n.archived;
+ return '<div class="bl-hours">'+['MAT.','APR.'].map((l,i)=>'<div><small>'+l+'</small>'+Array.from({length:12},(_,k)=>{
+ let h=i*12+k,sel=time!==''&&+time.slice(0,2)===h;
+ return mine?'<button type="button" aria-label="'+h+' heures" aria-pressed="'+sel+'" data-bl-hour="'+h+'" data-id="'+esc(n.id||'')+'">'+h+'</button>':'<span class="'+(sel?'bl-sel':'')+'">'+h+'</span>';
+ }).join('')+'</div>').join('')+'</div>';
+}
+function billCheck(n){
+ const enabled=!n.archived&&(n.author===profile||n.visibility==='team'&&['team',profile].includes(n.recipient));
+ const stamp=n.done_at?'par '+opusMemberV1(n.done_by)+' · '+new Date(n.done_at).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+ return '<div class="bl-line"><label><input type="checkbox" data-bl-done="'+esc(n.id)+'" '+(n.done_at?'checked ':'')+(enabled?'':'disabled')+'> Fait</label><small>'+esc(stamp)+'</small></div>';
+}
+function billInputs(n){
+ return '<div class="bl-edit"><label>Date<input type="date" name="due_day" required value="'+esc(billDay(n))+'"></label><label>Heure facultative<input type="time" name="due_time" value="'+esc(n.due_time?.slice(0,5)||'')+'"></label></div>'+billHours(n,true);
+}
+document.addEventListener('change',async e=>{
+ const el=e.target;
+ if(el.matches('#opusNoteFormV1 [name=due_time]'))el.form.querySelector('.bl-hours').outerHTML=billHours({due_time:el.value},true);
+ if(!el.matches('[data-bl-done]'))return;
+ el.disabled=true;
+ const id=el.dataset.blDone,done=el.checked;
+ if(done)billFresh.add(id);else billFresh.delete(id);const ok=await opusLoadNotesV1('done',{id,done},true);
+ if(ok&&el.closest('.nb-expanded')&&opusDialogV1.open)opusShowPaper(id);
+ if(!ok){el.checked=!done;el.disabled=false;const s=el.closest('.nb-expanded')?.querySelector('[role=status]');if(s)s.textContent=opusNotesErrorV1||'Réessaie dans un instant.';}
+});
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-bl-hour]');if(!b)return;
+ const time=b.getAttribute('aria-pressed')==='true'?'':b.dataset.blHour.padStart(2,'0')+':00';
+ if(b.form){const t=b.form.elements.due_time;t.value=time;t.dispatchEvent(new Event('change',{bubbles:true}));return;}
+ b.disabled=true;await opusLoadNotesV1('hour',{id:b.dataset.id,due_time:time},true);b.disabled=false;
+});
+
 function opusNoteDate(n){
- const d=new Date(n.created_at||n.updated_at||'');
- if(!Number.isFinite(d.getTime()) || n.id==='00000000-0000-4000-8000-000000000001')return '';
- return d.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/Paris'}).replace('.','').toLocaleUpperCase('fr');
+ const d=billDay(n);
+ return (n.id==='00000000-0000-4000-8000-000000000001'&&!n.due_day?'Sans date':new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'}).replace('.','').toUpperCase())+(n.due_time?' · '+n.due_time.slice(0,5).replace(':',' h '):'');
 }
 function opusPaperCaption(n){
  const name=n.author==='legacy'?'Équipe':opusMemberV1(n.author);
@@ -1938,10 +1996,10 @@ function opusPaperSize(t){
 function opusPaper(n){
  const id=esc(n.id),owned=n.author===profile||n.author==='legacy',text=n.text_value||'';
  const pin=(!n.archived&&(owned||n.pinned))?(
-   owned?'<button type="button" class="nb-pin" data-opus-note-action="pin" data-id="'+id+'" aria-pressed="'+!!n.pinned+'" title="'+(n.pinned?'Désépingler':'Épingler')+'" aria-label="'+(n.pinned?'Désépingler':'Épingler')+' ce post-it"><span></span></button>':
+   owned?'<button type="button" class="nb-pin" data-opus-note-action="pin" data-id="'+id+'" aria-pressed="'+!!n.pinned+'" title="'+(n.pinned?'Désépingler':'Épingler')+'" aria-label="'+(n.pinned?'Désépingler':'Épingler')+' ce billet"><span></span></button>':
    '<span class="nb-pin" aria-label="Épinglé" role="img" aria-pressed="true" title="Épinglé"><span></span></span>'):'';
  return '<article class="nb-paper '+(n.pinned?'is-pinned ':'')+opusPaperSize(text)+'">'+opusPaperArt(n)+pin+
- '<button type="button" class="nb-open" data-paper-open="'+id+'" aria-haspopup="dialog"><span class="nb-by">'+opusPaperCaption(n)+'</span><span class="nb-middle"><span class="nb-ink">'+esc(text)+'</span></span><span class="nb-bottom"><span class="nb-date">'+esc(opusNoteDate(n))+'</span><span class="nb-more" aria-label="Lire et gérer le post-it">•••</span></span></button></article>';
+ '<button type="button" class="nb-open" data-paper-open="'+id+'" aria-haspopup="dialog"><span class="nb-by">'+opusPaperCaption(n)+'</span><span class="nb-middle"><span class="nb-ink">'+esc(text)+'</span></span><span class="nb-bottom"><span class="nb-date">'+esc(opusNoteDate(n))+'</span><span class="nb-more" aria-label="Lire et gérer le billet">•••</span></span></button><div class="bl-foot">'+billHours(n)+billCheck(n)+'</div></article>';
 }
 function opusShowPaper(id){
  const n=opusNotesV1?.find(x=>x.id===id);if(!n||!profile||current!=='home')return;
@@ -1949,20 +2007,20 @@ function opusShowPaper(id){
  const action=(a,label)=>'<button type="button" class="secondary" data-opus-note-action="'+a+'" data-id="'+key+'">'+label+'</button>';
  const tools=(own?(n.archived?action('restore','Restaurer'):'<button type="button" class="primary" data-opus-note-edit="'+key+'">Modifier</button>'+action('pin',n.pinned?'Désépingler':'Épingler')+action('archive','Archiver')):'')+
  (!priv&&!n.archived?'<button type="button" class="secondary" data-opus-note-convert="actions" data-id="'+key+'">Créer une tâche</button><button type="button" class="secondary" data-opus-note-convert="events" data-id="'+key+'">Créer un RDV</button>':'');
- opusModalV1('<div class="nb-expanded"><div class="nb-paper">'+opusPaperArt(n)+'<div class="nb-by" id="nb-expanded-label">'+opusPaperCaption(n)+'</div><button type="button" class="nb-close" aria-label="Fermer" data-opus-close-v1>×</button><div class="nb-ink" tabindex="0">'+esc(n.text_value)+'</div><div class="nb-date">'+esc(opusNoteDate(n))+'</div></div>'+(tools?'<div class="nb-actions">'+tools+'</div>':'')+'<p class="opus-dialog-status" role="status"></p></div>');
+ opusModalV1('<div class="nb-expanded"><div class="nb-paper">'+opusPaperArt(n)+'<div class="nb-by" id="nb-expanded-label">'+opusPaperCaption(n)+'</div><button type="button" class="nb-close" aria-label="Fermer" data-opus-close-v1>×</button><div class="nb-ink" tabindex="0">'+esc(n.text_value)+'</div><div class="nb-date">'+esc(opusNoteDate(n))+'</div>'+billCheck(n)+'</div>'+(tools?'<div class="nb-actions">'+tools+'</div>':'')+'<p class="opus-dialog-status" role="status"></p></div>');
  opusDialogV1.setAttribute('aria-labelledby','nb-expanded-label');
 }
 function opusPaintNotesV1(){
  const el=$('opusHomeNote');if(!el||current!=='home'||!profile)return;
  if(!opusNotesV1){
   const legacy=state.opusNotaBene?.text;
-  el.innerHTML='<section class="nb-board"><div class="nb-heading"><h3>Nota bene.</h3></div>'+(legacy?'<p class="opus-note-text">'+esc(legacy)+'</p>':'')+'<p role="status">'+esc(opusNotesErrorV1||'Chargement des post-it…')+'</p>'+(opusNotesErrorV1?'<button class="secondary" data-opus-notes-refresh>Réessayer</button>':'')+'</section>';return;
+  el.innerHTML='<section class="nb-board"><div class="nb-heading"><h3>Nota bene.</h3></div>'+(legacy?'<p class="opus-note-text">'+esc(legacy)+'</p>':'')+'<p role="status">'+esc(opusNotesErrorV1||'Chargement des billets…')+'</p>'+(opusNotesErrorV1?'<button class="secondary" data-opus-notes-refresh>Réessayer</button>':'')+'</section>';return;
  }
- const list=opusNotesV1.filter(n=>opusNoteFilterV1==='archive'?n.archived:!n.archived&&(opusNoteFilterV1==='mine'?(n.author===profile||n.recipient===profile):opusNoteFilterV1==='pinned'?n.pinned:true));
+ const list=opusNotesV1.filter(n=>opusNoteFilterV1==='archive'?n.archived:!n.archived&&(opusNoteFilterV1==='done'?!!n.done_at:opusNoteFilterV1==='mine'?(n.author===profile||n.recipient===profile):!n.done_at||billFresh.has(n.id)));
  const selected=opusExpandedNotes?list:list.slice(0,Math.max(3,list.filter(n=>n.pinned).length));
- const filters=[['active','Actifs'],['pinned','Épinglés'],['mine','Pour moi'],['archive','Archives']];
- const more=selected.length<list.length?'<button class="nb-all" data-nb-expand="1">Afficher les '+list.length+' post-it</button>':(opusExpandedNotes&&list.length>Math.max(3,list.filter(n=>n.pinned).length)?'<button class="nb-all" data-nb-expand="0">Réduire</button>':'');
- el.innerHTML='<section class="nb-board" aria-labelledby="nb-title"><div class="nb-heading"><h3 id="nb-title">Nota bene.</h3><div class="nb-filters" role="group" aria-label="Afficher les post-it">'+filters.map(([v,t])=>'<button data-opus-note-filter="'+v+'" aria-pressed="'+(v===opusNoteFilterV1)+'">'+t+'</button>').join('')+'</div><button class="primary" data-opus-note-new>+ Post-it</button></div><p role="status" class="opus-note-status">'+esc(opusNotesErrorV1)+'</p><div class="nb-grid">'+(selected.map(opusPaper).join('')||'<p class="nb-empty">'+({mine:'Aucun post-it pour vous.',pinned:'Aucun post-it épinglé.',archive:'Aucun post-it archivé.',active:'Aucun post-it actif.'})[opusNoteFilterV1]+'</p>')+'</div>'+more+'</section>';
+ const filters=[['active','En cours'],['mine','Pour moi'],['done','Terminés'],['archive','Archives']];
+ const more=selected.length<list.length?'<button class="nb-all" data-nb-expand="1">Afficher les '+list.length+' billets</button>':(opusExpandedNotes&&list.length>Math.max(3,list.filter(n=>n.pinned).length)?'<button class="nb-all" data-nb-expand="0">Réduire</button>':'');
+ el.innerHTML='<section class="nb-board" aria-labelledby="nb-title"><div class="nb-heading"><h3 id="nb-title">Nota bene.</h3><div class="nb-filters" role="group" aria-label="Afficher les billets">'+filters.map(([v,t])=>'<button data-opus-note-filter="'+v+'" aria-pressed="'+(v===opusNoteFilterV1)+'">'+t+'</button>').join('')+'</div><button class="primary" data-opus-note-new>+ Billet</button></div><p role="status" class="opus-note-status">'+esc(opusNotesErrorV1)+'</p><div class="nb-grid">'+(selected.map(opusPaper).join('')||'<p class="nb-empty">'+({mine:'Aucun billet pour vous.',done:'Aucun billet terminé.',archive:'Aucun billet archivé.',active:'Aucun billet en cours.'})[opusNoteFilterV1]+'</p>')+'</div>'+more+'</section>';
 }
 async function opusRpcV1(name,action,payload={}){
  if(!client||!profile)throw Error('Connexion à OPUS indisponible.');
@@ -1972,8 +2030,8 @@ async function opusRpcV1(name,action,payload={}){
 async function opusLoadNotesV1(action='read',payload={},force=false){
  if(!profile||opusNotesBusyV1||(!force&&action==='read'&&Date.now()-opusNotesTimeV1<12000))return false;
  opusNotesBusyV1=true;opusNotesTimeV1=Date.now();const member=profile;
- try{const rows=await opusRpcV1('opus_notes_v1',action,payload);if(member!==profile)return false;opusNotesV1=rows;opusNotesErrorV1='';opusPaintNotesV1();return true;}
- catch(err){if(member===profile){opusNotesErrorV1=String(err.message||'Post-it indisponibles');opusPaintNotesV1();}return false;}
+ try{const rows=await opusRpcV1('opus_billets_v1',action,payload);if(member!==profile)return false;opusNotesV1=rows;opusNotesErrorV1='';opusPaintNotesV1();return true;}
+ catch(err){if(member===profile){opusNotesErrorV1=String(err.message||'Billets indisponibles');opusPaintNotesV1();}return false;}
  finally{opusNotesBusyV1=false;}
 }
 const opusPriorityBaseV1=opusRenderPriorities;
@@ -1981,7 +2039,7 @@ opusRenderPriorities=function(){opusPriorityBaseV1();if(current==='home'&&profil
 function opusNoteEditV1(id){
  const n=opusNotesV1?.find(x=>x.id===id)||{author:profile};
  const priv=n.visibility==='private';
- opusModalV1('<form id="opusNoteFormV1" data-id="'+esc(id||'')+'"><div class="nb-paper">'+opusPaperArt(n)+'<label for="nb-write" class="nb-by">'+(id?'Modifier le post-it':'Nouveau post-it')+'</label><textarea id="nb-write" name="text" class="nb-ink" maxlength="1600" rows="5" required autofocus placeholder="Écrire ici…">'+esc(n.text_value||'')+'</textarea></div><div class="nb-privacy"><label>Visibilité<select name="visibility">'+opusOptionV1('team','Partagé avec l’équipe',!priv)+opusOptionV1('private','Privé · moi uniquement',priv)+'</select></label><label id="nb-to" '+(priv?'hidden':'')+'>À l’attention de<select name="recipient">'+opusOptionV1('team','Toute l’équipe',n.recipient==='team')+Object.keys(profiles).map(p=>opusOptionV1(p,opusMemberV1(p),p===n.recipient)).join('')+'</select></label></div><p class="nb-explain" id="nb-privacy-info" '+(priv?'hidden':'')+'>Tous les membres de l’équipe verront ce post-it.</p><p role="status" class="opus-dialog-status"></p><div class="nb-actions"><button type="submit" class="primary">Enregistrer</button><button type="button" class="secondary" data-opus-close-v1>Annuler</button></div></form>');
+ opusModalV1('<form id="opusNoteFormV1" data-id="'+esc(id||'')+'"><div class="nb-paper">'+opusPaperArt(n)+'<label for="nb-write" class="nb-by">'+(id?'Modifier le billet':'Nouveau billet')+'</label><textarea id="nb-write" name="text" class="nb-ink" maxlength="1600" rows="5" required autofocus placeholder="Écrire ici…">'+esc(n.text_value||'')+'</textarea>'+billInputs(n)+'</div><div class="nb-privacy"><label>Visibilité<select name="visibility">'+opusOptionV1('team','Partagé avec l’équipe',!priv)+opusOptionV1('private','Privé · moi uniquement',priv)+'</select></label><label id="nb-to" '+(priv?'hidden':'')+'>À l’attention de<select name="recipient">'+opusOptionV1('team','Toute l’équipe',n.recipient==='team')+Object.keys(profiles).map(p=>opusOptionV1(p,opusMemberV1(p),p===n.recipient)).join('')+'</select></label></div><p class="nb-explain" id="nb-privacy-info" '+(priv?'hidden':'')+'>Tous les membres de l’équipe verront ce billet.</p><p role="status" class="opus-dialog-status"></p><div class="nb-actions"><button type="submit" class="primary">Enregistrer</button><button type="button" class="secondary" data-opus-close-v1>Annuler</button></div></form>');
  const f=$('opusNoteFormV1');
  f.elements.visibility.onchange=()=>{$('nb-to').hidden=$('nb-privacy-info').hidden=f.elements.visibility.value==='private';};
  f.elements.text.oninput=()=>f.elements.text.setCustomValidity('');
@@ -1994,7 +2052,7 @@ document.addEventListener('click',async e=>{
  if(b.hasAttribute('data-opus-notes-refresh'))void opusLoadNotesV1('read',{},true);
  if(b.hasAttribute('data-opus-note-new'))opusNoteEditV1('');
  if(b.dataset.opusNoteEdit){opusDialogV1.close();opusNoteEditV1(b.dataset.opusNoteEdit);}
- if(b.dataset.opusNoteFilter){opusNoteFilterV1=b.dataset.opusNoteFilter;opusExpandedNotes=false;opusPaintNotesV1();}
+ if(b.dataset.opusNoteFilter){billFresh.clear();opusNoteFilterV1=b.dataset.opusNoteFilter;opusExpandedNotes=false;opusPaintNotesV1();}
  if(b.dataset.opusNoteAction){
   const inDialog=!!b.closest('.nb-expanded');
   b.disabled=true;
@@ -2012,7 +2070,7 @@ document.addEventListener('submit',async e=>{
  e.preventDefault();const f=e.target,b=f.querySelector('button.primary');
  if(!f.elements.text.value.trim()){f.elements.text.setCustomValidity('Écrivez un message avant d’enregistrer.');f.elements.text.reportValidity();return;}
  b.disabled=true;const ok=await opusLoadNotesV1('save',{...Object.fromEntries(new FormData(f)),id:f.dataset.id},true);
- if(ok){if(opusDialogV1.contains(f))opusDialogV1.close();opusNoteFilterV1='active';opusExpandedNotes=true;opusPaintNotesV1();}
+ if(ok){if(opusDialogV1.contains(f))opusDialogV1.close();opusNoteFilterV1=opusNotesV1.find(n=>n.id===f.dataset.id)?.done_at?'done':'active';opusExpandedNotes=true;opusPaintNotesV1();}
  else f.querySelector('[role=status]').textContent=opusNotesErrorV1||'Chargement en cours. Réessayez.';b.disabled=false;
 });
 
@@ -2236,7 +2294,7 @@ document.addEventListener('submit',async e=>{
  b.disabled=false;
 });
 const opusShowLoginV1=showLogin;
-showLogin=function(...args){opusDialogV1.close();opusAlbumReset();fabDrafts={};fabSelection='';opusNotesV1=null;opusExpandedNotes=false;$('opusHomeNote')?.replaceChildren();opusDialogV1.replaceChildren();opusNotesTimeV1=0;opusNotesErrorV1='';opusNoteFilterV1='active';opusFabulaV1=null;opusPactumV1=null;opusGameLastV1=0;opusGameErrorV1='';opusGameKindV1='';opusArchiveChallengesV1=false;return opusShowLoginV1.apply(this,args);};
+showLogin=function(...args){opusDialogV1.close();billFresh.clear();opusAlbumReset();fabDrafts={};fabSelection='';opusNotesV1=null;opusExpandedNotes=false;$('opusHomeNote')?.replaceChildren();opusDialogV1.replaceChildren();opusNotesTimeV1=0;opusNotesErrorV1='';opusNoteFilterV1='active';opusFabulaV1=null;opusPactumV1=null;opusGameLastV1=0;opusGameErrorV1='';opusGameKindV1='';opusArchiveChallengesV1=false;return opusShowLoginV1.apply(this,args);};
 
 initializeAuth();
 

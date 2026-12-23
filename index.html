@@ -1223,6 +1223,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  #content .coffee-games .coffee-card[data-pause-page="challenge"]{padding:12px clamp(93px,32%,120px) 12px 12px;min-height:128px}
  #content .coffee-card[data-pause-page="challenge"] .opus-cupidon-v3{top:9px;right:8px;width:clamp(73px,26%,98px);height:calc(100% - 25px);max-height:138px}
 }
+</style><style>
+/* ILLUSTRATA V3 : Fabula, une affiche horizontale pleine largeur. */
+#content .coffee-games .coffee-card.opus-fabula-card{
+ grid-column:1/-1;min-height:132px;padding:14px clamp(148px,27%,208px) 14px 15px;gap:5px;
+}
+#content .coffee-games .coffee-card.opus-fabula-card>small{width:100%;margin-top:auto}
+#content .coffee-games .opus-fabula-card .fabMark{
+ position:absolute;right:14px;top:12px;bottom:12px;width:clamp(124px,24%,180px);height:auto;display:grid;place-items:center;pointer-events:none;
+}
+#content .coffee-games .opus-fabula-card .fabBeast{display:block;width:100%;height:100%;max-height:130px}
+#content .coffee-games .opus-fabula-card .fabMark b{right:1px;top:0}
+@media(max-width:600px){
+ #content .coffee-games .coffee-card.opus-fabula-card{grid-column:1/-1;min-height:112px;padding:12px clamp(108px,33%,138px) 12px 12px;gap:5px}
+ #content .coffee-games .opus-fabula-card .fabMark{right:8px;top:9px;bottom:9px;width:clamp(90px,29%,118px)}
+ #content .coffee-games .opus-fabula-card .fabBeast{max-height:110px}
+}
 </style></head><body><svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg"><defs><filter id="opusInkMachine" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .6509804 0 0 0 0 .1490196 0 0 0 0 .1254902 0 -1.7 0 0 1.35" result="ink"/><feComposite in="ink" in2="SourceAlpha" operator="in"/></filter>
 <filter id="opusInkCupid" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .6509804 0 0 0 0 .1490196 0 0 0 0 .1254902 0 -1.85 0 0 1.51" result="ink"/><feComposite in="ink" in2="SourceAlpha" operator="in"/></filter>
 <clipPath id="opusSkaterNoFrame" clipPathUnits="userSpaceOnUse"><rect x="108" y="194" width="526" height="770"/><rect x="76" y="375" width="82" height="100"/><path d="M35 535H225V730H99V705H60L35 681Z"/><rect x="510" y="484" width="195" height="164"/></clipPath><filter id="opusInkCoffee" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .6509804  0 0 0 0 .1490196  0 0 0 0 .1254902  0 -2.250 0 0 1.65" result="ink"/><feComposite in="ink" in2="SourceAlpha" operator="in"/></filter><filter id="opusInkAriane" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .6509804  0 0 0 0 .1490196  0 0 0 0 .1254902  -1.520 0 0 0 1.36" result="ink"/><feComposite in="ink" in2="SourceAlpha" operator="in"/></filter><filter id="opusInkPasta" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .6509804  0 0 0 0 .1490196  0 0 0 0 .1254902  0 -2.600 0 0 2.56" result="ink"/><feComposite in="ink" in2="SourceAlpha" operator="in"/></filter><filter id="opusInkSkater" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .6509804  0 0 0 0 .1490196  0 0 0 0 .1254902  -2.550 0 0 0 1.45" result="ink"/><feComposite in="ink" in2="SourceAlpha" operator="in"/></filter><filter id="opusRedInk" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" amplitude="1" exponent="4" offset="0"/><feFuncG type="gamma" amplitude="1" exponent="4" offset="0"/><feFuncB type="gamma" amplitude="1" exponent="4" offset="0"/></feComponentTransfer><feColorMatrix type="matrix" values=".0599 .2014 .0203 0 .7184 .176 .592 .0598 0 .1725 .181 .6085 .0614 0 .149 0 0 0 1 0"/></filter></defs></svg><header><div class="brand">PATRIMONIO<small>RÉSIDENCE PRO / VILLA MÉDICIS 2027</small></div><div class="header-right"><span class="mono light">ESPACE DE PILOTAGE</span><div class="session-tools" id="sessionTools" hidden><span class="avatar-team" id="avatarTeam"></span><span class="pill" id="identity"></span><button id="avatarOpen" type="button">Portraits</button><button id="logout" type="button">Déconnexion</button></div><span class="pill" id="modeBadge">Accès équipe</span></div></header><section id="login" class="login-wrap opus-entry">

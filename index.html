@@ -1396,29 +1396,31 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .o27envelope i{position:absolute;top:20px;left:50%;transform:translateX(-50%);border-radius:50%;width:14px;height:14px;background:#ad2927;box-shadow:0 0 0 1px #8e2320}
 </style><style>#content .ex-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))} @media(max-width:600px){#content .ex-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#content .ex-card{min-width:0}#content .ex-tit{font-size:clamp(16px,4vw,25px)}}.opus-pegasus{display:block;width:100%;height:auto;max-height:132px}</style><style id="opus-pop-2027">#content #opus27Hub{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;margin:9px 0 12px;padding:8px 1.8%;background:#efff00;border:1px solid #24241d;box-shadow:2px 3px #24241d}#opus27Hub .o27hubtitle{font:900 clamp(23px,3vw,34px)/1 var(--display);letter-spacing:-.04em;color:#ad2927;margin:0}#opus27Hub .o27routes{margin-left:auto;display:flex;gap:0;flex-wrap:wrap}#opus27Hub .o27routes button{min-width:0;flex:0 1 auto;background:transparent;color:#24241d;border:0;border-radius:0;box-shadow:none;padding:3px 12px;font:500 clamp(12px,1.3vw,16px)/1.2 var(--body);text-transform:none;letter-spacing:normal}#opus27Hub .o27routes button+button{border-left:1px solid #24241d}#opus27Hub .o27routes button:hover{text-decoration:underline}#opus27Hub>.primary{flex-basis:100%}.o27progress article:nth-child(1){background:#ff7900}.o27progress article:nth-child(2){background:#00cfff}.o27progress article:nth-child(3){background:#ffda00}.o27progress article:nth-child(4){background:#b58aff}.o27progress article:nth-child(5){background:#baff00}@media(max-width:600px){#content #opus27Hub{gap:5px;padding:8px 4%}#opus27Hub .o27routes{margin-left:0;flex-basis:100%}#opus27Hub .o27routes button{padding:3px 8px;flex:1;white-space:nowrap}}</style><style id="opus-mobile-refinement">
 /* OPUS / mobile alignment. Existing artwork, font families and palette retained. */
+/* Shared cartouches: one explicit grid, no column flex wrapping. */
 #content .lotHub .bShelf,
-#content .lotHub #opus27Hub {
- box-sizing:border-box;width:100%;min-width:0;height:72px;min-height:72px;
+#content #opus27Hub {
+ box-sizing:border-box;width:100%;max-width:100%;min-width:0;height:88px;min-height:88px;
  margin:7px 0 0;padding:7px 14px;gap:4px;
  border:1px solid #24241d;box-shadow:2px 3px #24241d;
 }
 #content .lotHub .bShelf {display:flex;align-items:center;background:#ff55bd;}
-#content .lotHub .bShelf b {font-size:clamp(24px,3vw,34px);line-height:1}
+#content .lotHub .bShelf b {font-size:clamp(23px,3vw,34px);line-height:1;min-width:0}
 #content .lotHub .bShelf span {display:none}
-#content .lotHub .bShelf:after {content:'→';margin-left:auto;font:24px/1 Arial,sans-serif}
-#content .lotHub #opus27Hub {display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:#efff00}
-#content #opus27Hub .o27hubtitle {font-size:clamp(19px,2.4vw,25px);line-height:1;letter-spacing:-.035em;margin:0}
-#content #opus27Hub .o27routes {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;margin:0;gap:0;}
-#content #opus27Hub .o27routes button {min-height:30px;min-width:0;padding:3px 4px;font:600 12px/1.1 var(--body);white-space:nowrap;letter-spacing:normal;flex:none;}
+#content .lotHub .bShelf:after {content:'→';margin-left:auto;font:24px/1 Arial,sans-serif;flex:none}
+#content #opus27Hub {display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-content:center;align-items:center;justify-items:stretch;background:#efff00}
+#content #opus27Hub .o27hubtitle {font-size:clamp(23px,3vw,34px);line-height:1;letter-spacing:-.04em;margin:0;min-width:0}
+#content #opus27Hub .o27routes {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;width:100%;max-width:100%;min-width:0;margin:0;gap:0}
+#content #opus27Hub .o27routes button {min-height:34px;min-width:0;max-width:100%;padding:2px 3px;font:600 clamp(11px,3.2vw,13px)/1.15 var(--body);white-space:normal;overflow-wrap:anywhere;letter-spacing:normal;flex:none;border:0;text-align:center;position:relative}
 #content #opus27Hub .o27routes button:focus-visible {outline:2px solid var(--red);outline-offset:-2px}
-#content #opus27Hub .o27routes button+button {border-left:1px solid #24241d}
-#content .lotHub #opus27Hub.has-event {height:auto;min-height:72px}
+#content #opus27Hub .o27routes button+button {border-left:0}
+#content #opus27Hub .o27routes button+button:before {content:'·';position:absolute;left:0;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+#content #opus27Hub.has-event {height:auto;min-height:88px;grid-template-rows:auto auto auto}
 #content #opus27Hub>.primary {width:100%;margin:4px 0 0;flex-basis:auto}
 #content .pause-nav .opus-forum-dot {display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;box-sizing:border-box;padding:0 4px;margin-left:5px;border-radius:20px;background:#ae2525;color:#fff;font:700 11px/1 var(--body);vertical-align:middle}
 #nav .opus-unread.forum-count {height:20px;width:auto;min-width:20px;padding:0 4px;display:inline-flex;align-items:center;justify-content:center;border-radius:30px}
 #content .pause-nav [data-pause-refresh] {display:inline-flex;gap:4px;align-items:center;justify-content:center}
 #content .pause-nav [data-pause-refresh] svg {width:17px;height:17px;flex-shrink:0}
-#opusReceiptStatus:not([hidden]) {display:block;color:var(--red);font-size:10px}
+#opusReceiptStatus {display:none!important}
 #opusSearchToggle {display:none}
 @media(max-width:720px){
  #appMain #via #opusQuick {flex:0 0 auto;gap:5px}
@@ -1438,7 +1440,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  #content .lotHub .lotLink strong {font-size:clamp(19px,5vw,25px)}
  #content .lotRoutes {gap:5px;grid-template-columns:repeat(2,minmax(0,1fr))}
  #content .lotRoutes button {min-height:40px;padding:5px 4px;font-size:12px}
- #content .lotHub .bShelf,#content .lotHub #opus27Hub {padding:7px 12px;margin:6px 0 0}
+ #content .lotHub .bShelf,#content #opus27Hub {height:80px;min-height:80px;padding:7px 12px;margin:6px 0 0}
  #content .barRoma~.pause-nav {display:grid;grid-template-columns:1fr 1fr 1fr 40px;gap:4px;margin:8px 0}
  #content .barRoma~.pause-nav button {min-height:40px;padding:5px 3px;white-space:nowrap;font-size:11px}
  #content .barRoma~.pause-nav .opus-refresh-label {display:none}
@@ -1449,6 +1451,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @media(max-width:350px){
  #content .barRoma~.pause-nav {grid-template-columns:1fr 1fr}
  #content .barRoma~.pause-nav .opus-refresh-label {display:inline}
+}
+
+/* No third column in the footer; the main sync state remains available. */
+#appMain .foot {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:12px}
+#appMain .foot>span {min-width:0;overflow-wrap:anywhere}
+#appMain .foot>span:last-child {text-align:right}
+@media(max-width:720px){
+ #appMain .workspace,#appMain #folder,#appMain #content,#content .lotHub {min-width:0;max-width:100%}
+ #appMain .foot {gap:8px;font-size:10px;line-height:1.45;letter-spacing:.045em}
+ #content .barRoma~.pause-nav {grid-template-columns:repeat(3,minmax(0,1fr)) 40px}
+ #content .barRoma~.pause-nav button {min-width:0;white-space:normal;overflow-wrap:anywhere}
+}
+@media(max-width:350px){
+ #content .barRoma~.pause-nav {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #appMain .foot {grid-template-columns:1fr;gap:4px}
+ #appMain .foot>span:last-child {text-align:left}
+ #content .lotHub .bShelf,#content #opus27Hub {padding-inline:9px}
 }
 </style>
 <style id="opus-calendar-restore">
@@ -1738,9 +1757,8 @@ function opusReceiptSave(ctx){
 function opusReceiptNotice(ctx,error){
  if(opusReceiptContext!==ctx)return;
  ctx.error=error||'';
- let el=$('opusReceiptStatus');
- if(!el){el=document.createElement('span');el.id='opusReceiptStatus';el.className='mono';el.setAttribute('role','status');$('syncStatus')?.insertAdjacentElement('afterend',el);}
- el.hidden=!error;el.textContent=error?'Notifications : synchronisation en attente.':'';el.title=error||'';
+ // Keep retries and internal error state, without a technical footer notice.
+ $('opusReceiptStatus')?.remove();
 }
 function opusReceiptStop(){
  const ctx=opusReceiptContext;opusReceiptContext=null;

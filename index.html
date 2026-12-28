@@ -4516,7 +4516,7 @@ SELECT 'FIDELITAS installée : assiduité et bonus privés, jeux et scores exist
   if(!['gift','loss','milestone'].includes(e.kind)||!Number.isSafeInteger(Number(e.amount))||Number(e.amount)<=0)return false;
   const n=Number(e.amount).toLocaleString('fr-FR'),who=profiles[e.actor]?.name,kind=e.kind;
   let title='',info='',flavor='',action='',reward='',number=n;
-  if(kind==='gift'){title='La fortune vous sourit.';info=who?who+' vous a offert '+n+' points.':'Vous avez reçu '+n+' points.';flavor='Les bons comptes font les bons Romains.';action='GRAZIE !';number='+'+n;}
+  if(kind==='gift'){title='La fortune vous sourit.';info=who?who+' vous a offert '+n+' points.':'Vous avez reçu '+n+' points.';flavor='Generosità o strategia?';action='GRAZIE !';number='+'+n;}
   else if(kind==='loss'){title='Toi aussi, Brutus ?';info=who?who+' vous a dérobé '+n+' points.':'Vous avez perdu '+n+' points.';flavor='La roue tourne. Même à Rome.';action='JE M’EN SOUVIENDRAI.';number='−'+n;}
   else{title='L’Olympe vous ouvre ses portes.';info='Un nouveau palier franchi.';reward=milestoneRewards[e.amount]||'Récompense acquise';flavor='Les dieux ont remarqué votre ascension.';action='DÉCOUVRIR MA RÉCOMPENSE';}
   dlg.dataset.kind=kind;

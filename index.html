@@ -6013,22 +6013,41 @@ const priorLogin=showLogin;showLogin=function(...args){
 #opusProgressDialog input[type=checkbox]{width:18px;height:18px;min-height:auto;accent-color:#416b48;margin:0 8px 0 0}
 @media(max-width:600px){#opusProgress .op-progress-header-text{padding:7px 8px 5px;gap:5px}#opusProgress .op-progress-art{height:21px}#opusProgress .op-progress-global{font-size:22px}#opusProgress .op-progress-milestone-title{font-size:14px}#opusProgress .opp-check,#opusProgress .opp-final{min-height:44px}#opusProgress .op-progress-main-chevron{width:20px;min-width:20px}}
 
-/* Éclat — palette OPUS et matières originales, sans damier ni imitation. */
-#opusProgress{border:1px solid #c90072;margin:10px 0 15px;--opp-ink-pink:#c90072;--opp-ticket-yellow:#f8df58}
-#opusProgress .op-progress-main>summary{background:var(--opp-ink-pink)}
-#opusProgress .op-progress-header-text{background:var(--opp-ink-pink);padding:6px 9px 6px 11px;gap:7px;min-height:40px}
-#opusProgress h2{color:#fffaf0!important;font-size:clamp(17px,2.4vw,24px)!important;font-weight:700;letter-spacing:-.035em;line-height:1.04}
-#opusProgress .op-progress-global{color:#2b2921;background:var(--opp-ticket-yellow);font-weight:650;font-size:clamp(18px,2.5vw,25px);padding:5px 8px;align-self:stretch;display:flex;align-items:center;font-variant-numeric:tabular-nums;letter-spacing:-.035em;white-space:nowrap}
-#opusProgress .op-progress-global.is-done{background:#dce7cf;color:#416b48}
-#opusProgress .op-progress-main-chevron{color:#fffaf0;background:transparent;min-width:20px;width:20px;height:24px}
-#opusProgress .op-progress-art{height:34px;background:linear-gradient(rgba(250,246,236,.58),rgba(250,246,236,.58)),var(--opp-marble) center 52%/cover no-repeat;border-top:1px solid #a00059}
-#opusProgress .op-progress-art::before{display:block;content:"";position:absolute;inset:0 auto 0 clamp(0px,var(--opp-global,0%),calc(100% - 2px));width:2px;z-index:2;background:#c90072;opacity:1;transition:left .65s cubic-bezier(.22,.7,.25,1)}
-#opusProgress .op-progress-art::after{z-index:1;background:var(--opp-marble) center 52%/cover no-repeat}
-#opusProgress .op-progress-summary:has(.op-progress-global.is-done) .op-progress-art::before{background:#416b48}
-#opusProgress .op-progress-panel{border-top:1px solid #c90072}
-#opusProgress .op-progress-track{height:15px;background:#eee7dc;isolation:isolate}
-#opusProgress .op-progress-track::before{content:"";position:absolute;inset:0;background-image:var(--opp-texture);background-size:var(--opp-pattern-size,auto 100px);background-position:0 50%;background-repeat:repeat;opacity:.16;z-index:-1}
-#opusProgress .op-progress-fill{background-image:var(--opp-texture);background-size:var(--opp-pattern-size,auto 100px);background-position:0 50%;background-repeat:repeat;z-index:0}
+/* Dévoilement — un bandeau éditorial, les photographies uniquement dans la partie accomplie. */
+#opusProgress{border:0;margin:8px 0 17px;background:transparent;--opp-ink-pink:#c90072;--opp-empty:#eee7dc}
+#opusProgress .op-progress-main,#opusProgress .op-progress-main>summary{background:transparent}
+#opusProgress .op-progress-header-text{background:transparent;padding:0 0 7px;gap:8px;min-height:28px}
+#opusProgress h2{color:var(--opp-ink-pink)!important;font-size:clamp(17px,2.1vw,22px)!important;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+#opusProgress .op-progress-global{color:var(--opp-ink-pink);background:none;font-weight:500;font-size:clamp(14px,1.6vw,18px);padding:0;align-self:center;display:flex;align-items:center;font-variant-numeric:tabular-nums;letter-spacing:0;white-space:nowrap}
+#opusProgress .op-progress-global.is-done{background:none;color:#416b48}
+#opusProgress .op-progress-main-chevron{color:var(--opp-ink-pink);background:transparent;min-width:16px;width:16px;height:20px}
+#opusProgress .op-progress-art{height:25px;background:var(--opp-empty);border:0;overflow:hidden}
+#opusProgress .op-progress-art::before{display:none!important;content:none!important;background:none!important}
+#opusProgress .op-progress-art::after{
+  z-index:1;background:var(--opp-marble) center 52%/cover no-repeat;
+  clip-path:inset(0 calc(100% - var(--opp-global,0%)) 0 0);
+  -webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 8px),transparent 100%);
+  mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 8px),transparent 100%);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-position:left center;mask-position:left center;
+  -webkit-mask-size:var(--opp-global,0%) 100%;mask-size:var(--opp-global,0%) 100%;
+  transition:clip-path 1.15s cubic-bezier(.22,.7,.25,1),mask-size 1.15s cubic-bezier(.22,.7,.25,1),-webkit-mask-size 1.15s cubic-bezier(.22,.7,.25,1)
+}
+#opusProgress .op-progress-art[aria-valuenow="100"]::after{-webkit-mask-size:calc(var(--opp-global,0%) + 8px) 100%;mask-size:calc(var(--opp-global,0%) + 8px) 100%}
+#opusProgress .op-progress-panel{border-top:0;padding:13px 10px 12px}
+#opusProgress .op-progress-track{height:14px;background:var(--opp-empty);isolation:isolate}
+#opusProgress .op-progress-track::before{display:none!important;content:none!important;background:none!important}
+#opusProgress .op-progress-fill,#opusProgress .op-progress-fill.is-done{
+  background-color:transparent;background-image:var(--opp-texture);background-size:var(--opp-pattern-size,auto 100px);background-position:0 50%;background-repeat:repeat;z-index:0;
+  clip-path:inset(0 calc(100% - var(--opp-pct,0%)) 0 0);
+  -webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 6px),transparent 100%);
+  mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 6px),transparent 100%);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-position:left center;mask-position:left center;
+  -webkit-mask-size:var(--opp-pct,0%) 100%;mask-size:var(--opp-pct,0%) 100%;
+  transition:clip-path 1.15s cubic-bezier(.22,.7,.25,1),mask-size 1.15s cubic-bezier(.22,.7,.25,1),-webkit-mask-size 1.15s cubic-bezier(.22,.7,.25,1)
+}
+#opusProgress .op-progress-track[aria-valuenow="100"] .op-progress-fill{-webkit-mask-size:calc(var(--opp-pct,0%) + 6px) 100%;mask-size:calc(var(--opp-pct,0%) + 6px) 100%}
 #opusProgress [data-opp-texture="zebre"]{--opp-pattern-size:auto 155px}
 #opusProgress [data-opp-texture="pasta"]{--opp-pattern-size:auto 125px}
 #opusProgress [data-opp-texture="carreaux"]{--opp-pattern-size:auto 90px}
@@ -6038,13 +6057,14 @@ const priorLogin=showLogin;showLogin=function(...args){
 #opusProgress [data-opp-texture="typoblu"]{--opp-pattern-size:auto 92px}
 #opusProgress [data-opp-texture="mosaique"]{--opp-pattern-size:auto 90px}
 @media(max-width:600px){
- #opusProgress .op-progress-header-text{padding:5px 6px 5px 8px;gap:6px}
+ #opusProgress .op-progress-header-text{padding:0 0 6px;gap:6px;min-height:26px}
  #opusProgress h2{font-size:clamp(15px,4.6vw,19px)!important}
- #opusProgress .op-progress-global{font-size:22px;padding:4px 7px}
- #opusProgress .op-progress-art{height:30px}
- #opusProgress .op-progress-track{height:15px}
+ #opusProgress .op-progress-global{font-size:15px;padding:0}
+ #opusProgress .op-progress-art{height:23px}
+ #opusProgress .op-progress-track{height:14px}
 }
-@media(prefers-reduced-motion:reduce){#opusProgress .op-progress-art::before{transition:none!important}}
+@media(prefers-reduced-motion:reduce){#opusProgress .op-progress-art::after,#opusProgress .op-progress-fill,#opusProgress .op-progress-fill.is-done{transition:none!important}}
+
 </style>
 <script id="opusProgressScript">
 (function(){

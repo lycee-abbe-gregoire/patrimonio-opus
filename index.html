@@ -6014,14 +6014,14 @@ const priorLogin=showLogin;showLogin=function(...args){
 @media(max-width:600px){#opusProgress .op-progress-header-text{padding:7px 8px 5px;gap:5px}#opusProgress .op-progress-art{height:21px}#opusProgress .op-progress-global{font-size:22px}#opusProgress .op-progress-milestone-title{font-size:14px}#opusProgress .opp-check,#opusProgress .opp-final{min-height:44px}#opusProgress .op-progress-main-chevron{width:20px;min-width:20px}}
 
 /* Dévoilement — un bandeau éditorial, les photographies uniquement dans la partie accomplie. */
-#opusProgress{border:0;margin:8px 0 17px;background:transparent;--opp-ink-pink:#c90072;--opp-empty:#eee7dc}
+#opusProgress{--opp-ink-pink:#c90072;--opp-empty:#eee7dc;border:1px solid var(--opp-ink-pink);margin:0 0 12px;padding:12px 14px;background:#fffdf6;border-radius:0;box-shadow:none;box-sizing:border-box}
 #opusProgress .op-progress-main,#opusProgress .op-progress-main>summary{background:transparent}
 #opusProgress .op-progress-header-text{background:transparent;padding:0 0 7px;gap:8px;min-height:28px}
 #opusProgress h2{color:var(--opp-ink-pink)!important;font-size:clamp(17px,2.1vw,22px)!important;font-weight:600;letter-spacing:-.02em;line-height:1.15}
 #opusProgress .op-progress-global{color:var(--opp-ink-pink);background:none;font-weight:500;font-size:clamp(14px,1.6vw,18px);padding:0;align-self:center;display:flex;align-items:center;font-variant-numeric:tabular-nums;letter-spacing:0;white-space:nowrap}
-#opusProgress .op-progress-global.is-done{background:none;color:#416b48}
+#opusProgress .op-progress-global.is-done{background:none;color:var(--opp-ink-pink)}
 #opusProgress .op-progress-main-chevron{color:var(--opp-ink-pink);background:transparent;min-width:16px;width:16px;height:20px}
-#opusProgress .op-progress-art{height:25px;background:var(--opp-empty);border:0;overflow:hidden}
+#opusProgress .op-progress-art{height:32px;min-height:32px;flex-shrink:0;background:var(--opp-empty);border:0;border-radius:0;overflow:hidden}
 #opusProgress .op-progress-art::before{display:none!important;content:none!important;background:none!important}
 #opusProgress .op-progress-art::after{
   z-index:1;background:var(--opp-marble) center 52%/cover no-repeat;
@@ -6060,7 +6060,8 @@ const priorLogin=showLogin;showLogin=function(...args){
  #opusProgress .op-progress-header-text{padding:0 0 6px;gap:6px;min-height:26px}
  #opusProgress h2{font-size:clamp(15px,4.6vw,19px)!important}
  #opusProgress .op-progress-global{font-size:15px;padding:0}
- #opusProgress .op-progress-art{height:23px}
+ #opusProgress{padding:10px 11px;margin:0 0 10px}
+ #opusProgress .op-progress-art{height:32px}
  #opusProgress .op-progress-track{height:14px}
 }
 @media(prefers-reduced-motion:reduce){#opusProgress .op-progress-art::after,#opusProgress .op-progress-fill,#opusProgress .op-progress-fill.is-done{transition:none!important}}
@@ -6143,7 +6144,7 @@ function renderPanel(){
  const host=$('content');if(!host)return;$('opusProgress')?.remove();
  const d=readData(),g=globalPercent(d),node=document.createElement('section');node.id='opusProgress';node.setAttribute('aria-labelledby','opusProgressHeading');
  node.innerHTML='<details class="op-progress-main" '+(panelOpen?'open':'')+'><summary class="op-progress-summary"><span class="op-progress-header-text"><h2 id="opusProgressHeading">État d’avancement.</h2><span class="op-progress-global '+(g===100?'is-done':'')+'">'+g+' %</span><span class="op-progress-main-chevron" aria-hidden="true"><span class="op-progress-chevron"></span></span></span><span class="op-progress-art" role="progressbar" aria-label="Avancement global PATRIMONIO" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+g+'" style="--opp-global:'+(previousGlobal??g)+'%"></span></summary><div class="op-progress-panel"><p class="op-progress-intro">95 % pour les étapes réalisées · 5 % pour la validation finale. Les huit jalons ont le même poids.</p><div class="op-progress-grid">'+groups.map(x=>groupMarkup(x,d)).join('')+'</div></div></details>';
- const rendezvous=host.querySelector('.home-next');if(rendezvous)rendezvous.before(node);else host.prepend(node);
+ host.before(node);
  const main=node.querySelector('.op-progress-main');main.addEventListener('toggle',()=>{if(main.isConnected)panelOpen=main.open});
  node.querySelectorAll('details[data-opp-details]').forEach(el=>el.addEventListener('toggle',()=>{if(el.isConnected){if(el.open)opened.add(el.dataset.oppDetails);else opened.delete(el.dataset.oppDetails)}}));
  previousGlobal=g;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(node.isConnected){node.querySelector('.op-progress-art').style.setProperty('--opp-global',g+'%');node.querySelectorAll('[data-opp-target]').forEach(el=>el.style.setProperty('--opp-pct',el.dataset.oppTarget+'%'))}}));

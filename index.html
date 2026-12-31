@@ -5908,7 +5908,7 @@ const priorLogin=showLogin;showLogin=function(...args){
 #opusProgress .op-progress-main>summary{position:relative;isolation:isolate;min-height:77px;align-items:flex-start;overflow:hidden;padding:0;gap:0;display:block;background:#faf8f3}
 #opusProgress .op-progress-art{position:absolute;inset:0;z-index:-1;width:100%;max-width:none;min-width:0;padding:0;background:#faf8f3;display:block}
 #opusProgress .op-progress-art::before{display:none}
-#opusProgress .op-progress-art::after{z-index:0;background:var(--opp-tiger) left 48%/auto 145px repeat-x;clip-path:inset(0 calc(100% - var(--opp-global,0%)) 0 0);transition:clip-path .65s cubic-bezier(.22,.7,.25,1)}
+#opusProgress .op-progress-art::after{z-index:0;background:var(--opp-tiger) center 48%/cover no-repeat;clip-path:inset(0 calc(100% - var(--opp-global,0%)) 0 0);transition:clip-path .65s cubic-bezier(.22,.7,.25,1)}
 #opusProgress .op-progress-header-text{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:8px;position:relative;z-index:1;margin:7px 8px 26px;padding:8px 10px;background:rgba(255,255,255,.92)}
 #opusProgress h2{font-family:var(--display)!important;font-size:clamp(23px,3vw,30px)!important;font-weight:600;letter-spacing:-.025em;color:#e60079!important;line-height:1.04}
 #opusProgress .op-progress-global{font-family:var(--display);color:#e60079;font-weight:500;line-height:1;font-size:clamp(22px,3vw,29px);font-variant-numeric:tabular-nums}
@@ -5922,7 +5922,7 @@ const priorLogin=showLogin;showLogin=function(...args){
 #opusProgress .op-progress-name{font-family:var(--display);font-size:clamp(17px,2.1vw,21px);line-height:1.14;font-weight:600}
 #opusProgress .op-progress-number{font-family:var(--display);font-size:clamp(21px,2.6vw,27px);font-weight:500;color:#e60079}
 #opusProgress .op-progress-track{position:relative;display:block;height:13px;border:0;margin:6px 0 0;border-radius:0;background:#eeeae2;overflow:hidden}
-#opusProgress .op-progress-fill,#opusProgress .op-progress-fill.is-done{position:absolute;display:block;inset:0;width:100%;height:100%;background-color:transparent;background-image:var(--opp-texture);background-repeat:repeat-x;background-size:auto var(--opp-scale,95px);background-position:0 var(--opp-position,50%);clip-path:inset(0 calc(100% - var(--opp-pct,0%)) 0 0);transition:clip-path .6s cubic-bezier(.22,.7,.25,1)}
+#opusProgress .op-progress-fill,#opusProgress .op-progress-fill.is-done{position:absolute;display:block;inset:0;width:100%;height:100%;background-color:transparent;background-image:var(--opp-texture);background-repeat:no-repeat;background-size:cover;background-position:center var(--opp-position,50%);clip-path:inset(0 calc(100% - var(--opp-pct,0%)) 0 0);transition:clip-path .6s cubic-bezier(.22,.7,.25,1)}
 #opusProgress .op-progress-milestones{margin-top:8px}
 #opusProgress .op-progress-milestone{padding:8px 0;border-color:#ded5c9}
 #opusProgress .op-progress-milestone-title{font-family:var(--display);font-size:clamp(14px,1.8vw,18px);font-weight:500;line-height:1.2}
@@ -5997,7 +5997,7 @@ const priorLogin=showLogin;showLogin=function(...args){
 #opusProgress .op-progress-name{font-size:clamp(15px,2vw,20px)}
 #opusProgress .op-progress-number{color:var(--op-progress-pink);font-size:23px}
 #opusProgress .op-progress-track{height:11px;background:#ece4d7}
-#opusProgress .op-progress-fill{background-image:var(--opp-texture);background-size:var(--opp-pattern-size,auto 85px);background-position:0 50%;background-repeat:repeat}
+#opusProgress .op-progress-fill{background-image:var(--opp-texture);background-size:cover;background-position:center 50%;background-repeat:no-repeat}
 #opusProgress .op-progress-milestone{padding:6px 0;background:transparent}
 #opusProgress .op-progress-milestone-title{font:500 15px/1.25 var(--display)}
 #opusProgress .opp-check,#opusProgress .opp-final{display:flex;align-items:center;gap:9px;font:inherit;min-height:38px;flex:1;cursor:pointer}
@@ -6038,7 +6038,7 @@ const priorLogin=showLogin;showLogin=function(...args){
 #opusProgress .op-progress-track{height:14px;background:var(--opp-empty);isolation:isolate}
 #opusProgress .op-progress-track::before{display:none!important;content:none!important;background:none!important}
 #opusProgress .op-progress-fill,#opusProgress .op-progress-fill.is-done{
-  background-color:transparent;background-image:var(--opp-texture);background-size:var(--opp-pattern-size,auto 100px);background-position:0 50%;background-repeat:repeat;z-index:0;
+  background-color:transparent;background-image:var(--opp-texture);background-size:cover;background-position:center 50%;background-repeat:no-repeat;z-index:0;
   clip-path:inset(0 calc(100% - var(--opp-pct,0%)) 0 0);
   -webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 6px),transparent 100%);
   mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 6px),transparent 100%);
